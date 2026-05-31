@@ -1,0 +1,27 @@
+name: C++ CI
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Compiler
+        run: |
+          sudo apt update
+          sudo apt install -y g++
+
+      - name: Build Application
+        run: |
+          g++ main.cpp -o app
+
+      - name: Run Application
+        run: |
+          ./app
